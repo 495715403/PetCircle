@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "PetCircle",
+    "slug": "PetCircle",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.petcircle.ios",
+      "infoPlist": {
+        "NSCameraUsageDescription": "PetCircle uses the camera to scan pet QR codes.",
+        "NSPhotoLibraryUsageDescription": "PetCircle needs access to your photo library to upload pet photos and avatars."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "app.petcircle.android"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-apple-authentication",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PetCircle needs access to your photo library to upload pet photos and avatars.",
+          "cameraPermission": "PetCircle uses the camera to scan pet QR codes."
+        }
+      ]
+    ]
+  }
+}
