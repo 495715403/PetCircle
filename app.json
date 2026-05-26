@@ -32,6 +32,9 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
+    "extra": {
+      "apiUrl": "https://chongxin-server-production.up.railway.app/v1"
+    },
     "plugins": [
       "expo-secure-store",
       "expo-apple-authentication",
