@@ -3,10 +3,10 @@ import {
   View, Text, TextInput, ScrollView, TouchableOpacity,
   Image, StyleSheet, Alert, ActivityIndicator,
 } from 'react-native';
-import * as ImagePicker from 'expo-image-picker';
 import { api } from '../../api/client';
 import { Pet } from '../../models/types';
 import DatePicker from '../../components/DatePicker';
+import { pickSingleImage, pickMultipleImages } from '../../utils/imagePicker';
 
 const SPECIES_OPTIONS = ['Dog', 'Cat', 'Rabbit', 'Hamster', 'Bird', 'Fish', 'Other'];
 const GENDER_OPTIONS = ['MALE', 'FEMALE'] as const;
@@ -34,32 +34,13 @@ export default function PetEditScreen({ route, navigation }: any) {
   const [showDatePicker, setShowDatePicker] = useState(false);
 
   const pickImage = async (setter: (uri: string) => void) => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) {
-      Alert.alert('Permission needed', 'Allow access to photos in Settings.');
-      return;
-    }
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'],
-      quality: 0.8,
-    });
-    if (!result.canceled && result.assets[0]) {
-      setter(result.assets[0].uri);
-    }
+    const uri = await pickSingleImage();
+    if (uri) setter(uri);
   };
 
   const addImages = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) return;
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'],
-      quality: 0.8,
-      allowsMultipleSelection: true,
-    });
-    if (!result.canceled && result.assets.length > 0) {
-      const uris = result.assets.map(a => a.uri);
-      setImages(prev => [...prev, ...uris]);
-    }
+    const uris = await pickMultipleImages();
+    setImages(prev => [...prev, ...uris]);
   };
 
   const handleSave = async () => {

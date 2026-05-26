@@ -3,9 +3,9 @@ import {
   View, Text, TextInput, ScrollView, TouchableOpacity,
   Image, StyleSheet, Alert, ActivityIndicator,
 } from 'react-native';
-import * as ImagePicker from 'expo-image-picker';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../api/client';
+import { pickSingleImage } from '../../utils/imagePicker';
 
 export default function ProfileEditScreen({ navigation }: any) {
   const { user, login } = useAuth();
@@ -20,14 +20,8 @@ export default function ProfileEditScreen({ navigation }: any) {
   const [saving, setSaving] = useState(false);
 
   const pickAvatar = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) return;
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'], quality: 0.8,
-    });
-    if (!result.canceled && result.assets[0]) {
-      setAvatarUrl(result.assets[0].uri);
-    }
+    const uri = await pickSingleImage();
+    if (uri) setAvatarUrl(uri);
   };
 
   const handleSave = async () => {

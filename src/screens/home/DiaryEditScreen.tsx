@@ -3,9 +3,9 @@ import {
   View, Text, TextInput, ScrollView, TouchableOpacity,
   Image, StyleSheet, Alert, ActivityIndicator, Switch,
 } from 'react-native';
-import * as ImagePicker from 'expo-image-picker';
 import { api } from '../../api/client';
 import DatePicker from '../../components/DatePicker';
+import { pickMultipleImages } from '../../utils/imagePicker';
 
 const MOODS = ['😊', '😢', '😍', '😎', '🤒', '😡'];
 const HEALTH_TYPES = [
@@ -75,30 +75,16 @@ export default function DiaryEditScreen({ route, navigation }: any) {
   };
 
   const pickHealthImages = async (key: string) => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) return;
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'], quality: 0.8, allowsMultipleSelection: true,
-    });
-    if (!result.canceled) {
-      const uris = result.assets.map(a => a.uri);
-      setHealthData((prev: any) => ({
-        ...prev,
-        [key]: { ...prev[key], images: [...(prev[key].images || []), ...uris] },
-      }));
-    }
+    const uris = await pickMultipleImages();
+    setHealthData((prev: any) => ({
+      ...prev,
+      [key]: { ...prev[key], images: [...(prev[key].images || []), ...uris] },
+    }));
   };
 
   const pickImages = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) return;
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'], quality: 0.8, allowsMultipleSelection: true,
-    });
-    if (!result.canceled) {
-      const uris = result.assets.map(a => a.uri);
-      setImages(prev => [...prev, ...uris]);
-    }
+    const uris = await pickMultipleImages();
+    setImages(prev => [...prev, ...uris]);
   };
 
   const handleSave = async () => {

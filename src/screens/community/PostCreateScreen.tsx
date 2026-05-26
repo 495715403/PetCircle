@@ -3,8 +3,8 @@ import {
   View, Text, TextInput, ScrollView, TouchableOpacity,
   Image, StyleSheet, Alert, ActivityIndicator,
 } from 'react-native';
-import * as ImagePicker from 'expo-image-picker';
 import { api } from '../../api/client';
+import { pickMultipleImages } from '../../utils/imagePicker';
 
 const CATEGORIES = [
   { key: 'EXPERIENCE', label: 'Experience' },
@@ -20,14 +20,8 @@ export default function PostCreateScreen({ navigation }: any) {
   const [saving, setSaving] = useState(false);
 
   const pickImages = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) return;
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'], quality: 0.8, allowsMultipleSelection: true,
-    });
-    if (!result.canceled) {
-      setImages(prev => [...prev, ...result.assets.map(a => a.uri)]);
-    }
+    const uris = await pickMultipleImages();
+    setImages(prev => [...prev, ...uris]);
   };
 
   const handleSubmit = async () => {
