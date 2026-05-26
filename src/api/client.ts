@@ -1,8 +1,9 @@
 import { APIResponse } from '../models/types';
+import Constants from 'expo-constants';
 
 const BASE_URL = __DEV__
   ? 'http://localhost:3000/v1'
-  : 'https://api.petcircle.app/v1';
+  : (Constants.expoConfig?.extra?.apiUrl || 'https://api.petcircle.app/v1');
 
 let authToken: string | null = null;
 
