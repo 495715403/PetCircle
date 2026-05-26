@@ -38,7 +38,6 @@ const styles = StyleSheet.create({
   info: { flex: 1, marginLeft: 12 },
   name: { fontSize: 18, fontWeight: '600', color: '#333' },
   breed: { fontSize: 13, color: '#999', marginTop: 2 },
-  arrow: { fontSize: 24, color: '#ccc' },
   moreBtn: { paddingLeft: 8, paddingVertical: 4 },
   moreIcon: { fontSize: 20, color: '#999' },
 });

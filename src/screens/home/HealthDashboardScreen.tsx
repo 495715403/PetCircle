@@ -61,7 +61,7 @@ export default function HealthDashboardScreen({ route }: any) {
       <ScrollView contentContainerStyle={styles.scroll}>
         {mode === 'dashboard' && summary && <DashboardView summary={summary} />}
         {mode === 'trend' && summary && <TrendView summary={summary} />}
-        {mode === 'timeline' && <TimelineView records={allRecords} onImagePress={setPreviewImage} />}
+        {mode === 'timeline' && <TimelineView records={allRecords} />}
       </ScrollView>
 
       {/* Image preview modal */}
@@ -155,7 +155,7 @@ function TimelineList({ title, records }: { title: string; records: HealthRecord
 }
 
 // ----- Timeline -----
-function TimelineView({ records, onImagePress }: { records: HealthRecord[]; onImagePress: (url: string) => void }) {
+function TimelineView({ records }: { records: HealthRecord[] }) {
   if (!records.length) {
     return <Text style={styles.emptyText}>No health records yet</Text>;
   }
@@ -250,15 +250,6 @@ const styles = StyleSheet.create({
   bar: { borderRadius: 4, minWidth: 24 },
   barDate: { fontSize: 10, color: '#ccc', marginTop: 4 },
   timelineRow: { fontSize: 13, color: '#555', paddingVertical: 3 },
-  // Timeline days
-  dayCard: { backgroundColor: '#fff', marginHorizontal: 16, marginTop: 12, padding: 16, borderRadius: 12 },
-  dayTitle: { fontSize: 15, fontWeight: '600', color: '#333', marginBottom: 8 },
-  recordRow: { paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: '#f0f0f0' },
-  recordInfo: { flexDirection: 'row', justifyContent: 'space-between' },
-  recordType: { fontSize: 14, color: '#FF8A65' },
-  recordDetail: { fontSize: 14, color: '#333' },
-  recordImgs: { flexDirection: 'row', marginTop: 6 },
-  recordThumb: { width: 48, height: 48, borderRadius: 6, marginRight: 6, backgroundColor: '#eee' },
   // Modal
   modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.9)', alignItems: 'center', justifyContent: 'center' },
   // Table timeline

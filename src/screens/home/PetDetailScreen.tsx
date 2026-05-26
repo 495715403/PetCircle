@@ -29,18 +29,6 @@ export default function PetDetailScreen({ route, navigation }: any) {
     } catch {}
   }, [petId]);
 
-  const loadAll = useCallback(async () => {
-    try {
-      const [petData, diaryData] = await Promise.all([
-        api.get<Pet>(`/pets/${petId}`),
-        api.get<{ list: Diary[] }>(`/pets/${petId}/diaries`),
-      ]);
-      setPet(petData);
-      setDiaries(diaryData.list || []);
-    } catch {}
-    setLoading(false);
-  }, [petId]);
-
   const toggleDiary = (id: number) => {
     setExpandedDiaries(prev => ({ ...prev, [id]: !prev[id] }));
   };
@@ -472,14 +460,10 @@ const styles = StyleSheet.create({
   diaryAction: { fontSize: 13, color: '#FF8A65' },
   diaryEmpty: { textAlign: 'center', color: '#999', fontSize: 13, paddingVertical: 16 },
   // QR code
-  qrWrap: { alignItems: 'center', paddingVertical: 12 },
-  qrImg: { width: 200, height: 200, borderRadius: 12, backgroundColor: '#f5f5f5' },
-  qrHint: { fontSize: 12, color: '#999', marginTop: 8 },
   qrFsBg: { flex: 1, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center', padding: 40 },
   qrFsClose: { position: 'absolute', top: 50, right: 16, zIndex: 10, width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
   qrFsCloseText: { color: '#fff', fontSize: 18, lineHeight: 22 },
   qrMiniPet: { width: 46, height: 46, borderRadius: 6, backgroundColor: '#f5f5f5', padding: 3 },
-  qrMiniPetImg: { width: 40, height: 40, borderRadius: 4 },
   qrFsImg: { width: SCREEN_W - 80, height: SCREEN_W - 80 },
   qrSaveBtn: { marginTop: 30, paddingVertical: 14, paddingHorizontal: 40, backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)' },
   qrSaveText: { color: '#fff', fontSize: 16, fontWeight: '600' },

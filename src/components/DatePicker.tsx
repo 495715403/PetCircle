@@ -18,6 +18,9 @@ function daysInMonth(y: number, m: number) {
   return new Date(y, m, 0).getDate();
 }
 
+const ITEM_H = 40;
+const VISIBLE = 5;
+
 export default function DatePicker({ visible, value, onConfirm, onCancel }: Props) {
   const parts = value.split('-').map(Number);
   const [year, setYear] = useState(parts[0] || currentYear);
@@ -32,9 +35,6 @@ export default function DatePicker({ visible, value, onConfirm, onCancel }: Prop
     const d = String(Math.min(day, maxDay)).padStart(2, '0');
     onConfirm(`${year}-${m}-${d}`);
   };
-
-  const ITEM_H = 40;
-  const VISIBLE = 5;
 
   return (
     <Modal visible={visible} transparent animationType="fade">

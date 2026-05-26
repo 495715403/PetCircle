@@ -121,11 +121,6 @@ const styles = StyleSheet.create({
   segmentActive: { backgroundColor: '#fff', elevation: 2 },
   segmentText: { fontSize: 14, color: '#666' },
   segmentTextActive: { color: '#FF8A65', fontWeight: '600' },
-  // Placeholder
-  placeholder: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
-  placeholderIcon: { fontSize: 56, marginBottom: 16 },
-  placeholderTitle: { fontSize: 22, fontWeight: '600', color: '#333', marginBottom: 8 },
-  placeholderHint: { fontSize: 14, color: '#999', textAlign: 'center', lineHeight: 20 },
   // Search & Breeds
   searchBar: { margin: 16, padding: 12, backgroundColor: '#fff', borderRadius: 12, fontSize: 16 },
   catList: { maxHeight: 44, marginBottom: 8, paddingHorizontal: 16 },
